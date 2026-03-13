@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            background:
+                linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("/media/photos/turfimage2.jpg");
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        .profile-card {
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(6px);
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #198754, #0f5132);
+        }
+
+        .profile-header h4 {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+        }
+
+        .btn-save {
+            background: #198754;
+            border: none;
+            border-radius: 30px;
+            padding: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-save:hover {
+            background: #157347;
+            transform: translateY(-2px);
+        }
+
+        .profile-icon {
+            font-size: 60px;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .profile-icon {
+                font-size: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark px-4 py-3"
+    style="background: rgba(0,0,0,0.55); backdrop-filter: blur(6px);">
+   
+   <!-- Brand -->
+   <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'home' %}">
+       🏟 <span class="ms-2">ANFIELD</span>
+   </a>
+
+   <!-- Mobile toggle -->
+   <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+           data-bs-target="#profileNavbar">
+       <span class="navbar-toggler-icon"></span>
+   </button>
+
+   <!-- Links -->
+   <div class="collapse navbar-collapse justify-content-end" id="profileNavbar">
+       <ul class="navbar-nav align-items-center gap-2">
+
+           <li class="nav-item">
+               <a class="nav-link fw-semibold text-white" href="{% url 'home' %}">
+                   <i class="fas fa-house me-1"></i> Home
+               </a>
+           </li>
+
+           <li class="nav-item">
+               <span class="nav-link text-white-50">
+                   👋 {{ request.user.first_name|default:request.user.username }}
+               </span>
+           </li>
+
+       </ul>
+   </div>
+</nav>
+
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+
+            <div class="card shadow-lg profile-card">
+
+                <!-- Header -->
+                <div class="card-header profile-header text-center text-white py-4">
+                    <div class="profile-icon mb-2">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h4 class="mb-0">My Profile</h4>
+                    <small class="opacity-75">Manage your personal details</small>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-4 bg-light">
+
+                    <!-- Messages -->
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-success text-center">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <!-- Username -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Username</label>
+                            <input type="text"
+                                   class="form-control"
+                                   value="{{ request.user.username }}"
+                                   readonly>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email"
+                                   class="form-control"
+                                   value="{{ request.user.email }}"
+                                   readonly>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Phone Number</label>
+                            <input type="text"
+                                   name="phone"
+                                   class="form-control"
+                                   value="{{ profile.phone|default:'' }}"
+                                   placeholder="Enter phone number"
+                                   required>
+                        </div>
+
+                        <button type="submit" class="btn btn-save w-100 text-white">
+                            <i class="fas fa-save me-2"></i> Save Changes
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
